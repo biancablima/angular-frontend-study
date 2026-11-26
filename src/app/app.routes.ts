@@ -1,3 +1,18 @@
 import { Routes } from '@angular/router';
+import { PrimeiroComponente } from './primeiro-componente/primeiro-componente';
+import { ListaPessoas } from './introducao/lista-pessoas/lista-pessoas';
+import { PrimeiraLista } from './tarefa01/primeira-lista/primeira-lista';
+import { NotFound } from './introducao/not-found/not-found';
+import { ListaAlunos } from './tarefa02/lista-alunos/lista-alunos';
+import { CriarPessoa } from './introducao/criar-pessoa/criar-pessoa';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    { path: 'home', component: PrimeiroComponente },
+    { path: 'lista-pessoas', component: ListaPessoas },
+    { path: 'criar-pessoa', component: CriarPessoa },    
+    { path: 'tarefa-01', component: PrimeiraLista },
+    { path: 'tarefa-02', component: ListaAlunos },
+
+    {path:'', redirectTo: 'home', pathMatch: 'full'},
+    { path: '**', component: NotFound }
+];

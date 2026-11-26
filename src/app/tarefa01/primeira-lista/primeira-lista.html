@@ -1,0 +1,9 @@
+<ul>
+  <!---<li>Verde</li> -->
+  <li [style.color]="'green'">Verde</li>
+  <li [style.color]="'#C8A2C8'">Lilás</li>
+  <li [style.color]="selecionarCor(minhaCor1)">{{ minhaCor1 }}</li>
+  <li [style.color]="selecionarCor(minhaCor2)">{{ minhaCor2 }}</li>
+  <li [style.color]="selecionarCor(minhaEspecial1)"><app-item-especial [cor]="minhaEspecial1" /></li>
+  <li [style.color]="selecionarCor(minhaEspecial2)"><app-item-especial [cor]="minhaEspecial2" /></li>
+</ul>

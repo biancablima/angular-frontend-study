@@ -1,0 +1,14 @@
+<h1>
+    Lista de Pessoas
+</h1>
+<div>
+    <button type="button" routerLink="/criar-pessoa">+ Adicionar</button>
+</div>
+<ul>
+    @for(pessoa of lista(); track $index){
+        <li><app-lista-pessoas-item [pessoa]="pessoa"/></li>
+    }
+    @empty {
+        <li>Carregando...</li>
+    }
+</ul>

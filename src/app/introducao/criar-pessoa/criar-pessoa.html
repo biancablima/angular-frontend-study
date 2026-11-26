@@ -1,0 +1,52 @@
+<h1>Adicionar uma pessoa</h1>
+<!-- o # é um id para o angular -->
+<form #form="ngForm" (ngSubmit)="submeter(form)">
+    <div>
+        <label for="nome">Nome:</label><br />
+        <input 
+            type="text" 
+            id="nome"  
+            name="nome" 
+            #nome="ngModel" 
+            [(ngModel)]="novaPessoa.nome" 
+            required 
+            minlength="2" />
+        @if(nome.invalid && nome.touched){ 
+            @if(nome.errors?.['required']) { <div color="red">Campo obrigatório</div> }
+            @if(nome.errors?.['minlength']) { <div color="red">O nome deve ter pelo menos 2 caracteres</div> }
+        }
+    </div>
+    <div>
+        <label for="idade">Idade:</label><br />
+        <input type="number" id="idade" name="idade" #idade="ngModel" [(ngModel)]="novaPessoa.idade" required min="0" />
+                @if(idade.invalid && idade.touched){ 
+            @if(idade.errors?.['required']) { <div color="red">Campo obrigatório</div> }
+            @if(idade.errors?.['min']) { <div color="red">A idade deve ser um número positivo</div> }
+        }
+    </div>
+    <div>
+        <label for="animalFavorito">Animal Favorito:</label><br />
+        <input type="text" id="animalFavorito" name="animalFavorito" #animalFavorito="ngModel" [(ngModel)]="novaPessoa.animalFavorito" required minlength="2" />
+                @if(animalFavorito.invalid && animalFavorito.touched){ 
+            @if(animalFavorito.errors?.['required']) { <div color="red">Campo obrigatório</div> }
+            @if(animalFavorito.errors?.['minlength']) { <div color="red">O animal favorito deve ter pelo menos 2 caracteres</div> }
+        }
+    </div>
+    <div>
+        <label for="genero">Género:</label><br />
+        <select id="genero" name="genero" #genero="ngModel" [(ngModel)]="novaPessoa.genero">
+            <option [value]="undefined">Prefiro não dizer</option>
+            <option value="M">Masculino</option>
+            <option value="F">Feminino</option>
+            <option value="O">Outro</option>
+        </select>
+    </div>
+    <div>
+        <input type="checkbox" id="casado" name="casado" #casado="ngModel" [(ngModel)]="novaPessoa.casado"/>
+        <label for="casado">Casado</label><br />
+    </div>
+    <div>
+        <button type="submit" [disabled]="form.invalid">Adicionar Pessoa</button>
+        <button type="reset">Limpar formulário</button>
+    </div>
+</form>

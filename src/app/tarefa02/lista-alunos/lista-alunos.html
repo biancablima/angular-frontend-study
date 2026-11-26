@@ -1,0 +1,37 @@
+<h1>Lista de Alunos</h1>
+
+<div class="resumo">
+  <p>Quantidade de alunos: {{ quantidadeAlunos }}</p>
+  <p>Nota mais alta: {{ notaMaisAlta }}</p>
+  <p>Nota mais baixa: {{ notaMaisBaixa }}</p>
+
+  <p>
+    Média das notas finais:
+    <span [class.media-alta]="mediaNotas >= 15">
+      {{ mediaNotas.toFixed(2) }}
+    </span>
+  </p>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>Nota final</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    @for (aluno of lista; track aluno.id) {
+      <tr>
+        <td>{{ aluno.id }}</td>
+        <td>{{ aluno.nome }}</td>
+        <td [class.nota-baixa]="aluno.notaFinal < 10">{{ aluno.notaFinal }}</td>
+      </tr>
+    }
+    @empty {
+        <li>Carregando...</li>
+    }
+  </tbody>
+</table>

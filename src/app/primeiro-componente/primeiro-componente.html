@@ -1,0 +1,25 @@
+<h1>Olá Mundo!</h1>
+<p>
+  O meu nome é {{meuNome}}<br />
+  {{mensagem}}<br />
+  <!-- <img src="{{imagem}}" alt="Gato preto" /> -->
+  <img [src]="imagem" alt="Gato preto" />
+</p>
+
+<p [style.color]="pCorTexto" 
+   [style.backgroundColor]="pCorFundo">
+  E também gosto de cães!
+</p>
+
+<button type="button" [disabled]="botaoDesativado">
+  Botão
+</button>
+
+<p>
+  <button type="button" (click)="mostrarMensagem()">
+    Clique Aqui!
+  </button>
+</p>
+
+
+

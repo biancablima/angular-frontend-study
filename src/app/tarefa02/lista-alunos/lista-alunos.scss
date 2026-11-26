@@ -1,0 +1,28 @@
+table {
+    border-collapse: collapse;
+    margin-bottom: 16px;
+}
+
+th, td {
+    border: 1px solid #d3c5c5;
+    padding: 8px 16px;
+    text-align: left;
+}
+
+th {
+    background-color: #e4d1d1;
+}
+
+.nota-baixa {
+    color: #b22222;
+    font-weight: bold;
+}
+
+.resumo {
+    margin-bottom: 16px;
+}
+
+.media-alta {
+    color: #228b22;
+    font-weight: bold;
+}
