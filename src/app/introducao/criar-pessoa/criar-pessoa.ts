@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule, NgForm } from '@angular/forms';
 import { Pessoa } from '../models/pessoa';
+import { Pessoas } from '../services/pessoas';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -10,6 +12,10 @@ import { Pessoa } from '../models/pessoa';
   templateUrl: './criar-pessoa.html',
 })
 export class CriarPessoa {
+  pessoasService = inject(Pessoas);
+  router = inject(Router)
+
+
   novaPessoa: Pessoa = {
     id: -1,
     nome: '',
@@ -24,6 +30,8 @@ export class CriarPessoa {
       form.control.markAllAsTouched();
       return;
     }
-    console.log('Pessoa submetida:', this.novaPessoa);
+    //console.log('Pessoa submetida:', this.novaPessoa);
+    this.pessoasService.criar(this.novaPessoa);
+    this.router.navigateByUrl('/lista-pessoas');
   }
 }

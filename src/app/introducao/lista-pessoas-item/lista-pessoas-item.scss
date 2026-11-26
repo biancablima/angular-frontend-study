@@ -10,3 +10,18 @@
 .u {
     background-color: #e5e4e2;
 }
+
+li{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 15px;
+}
+
+.avatar img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: contain;
+    background-color: #ffffff80;
+}

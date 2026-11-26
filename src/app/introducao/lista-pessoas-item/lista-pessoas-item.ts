@@ -1,9 +1,10 @@
 import { Component, inject, input } from '@angular/core';
 import { Pessoa } from '../models/pessoa';
 import { Pessoas } from '../services/pessoas';
+import { RouterLink } from '@angular/router';
 
 @Component({
-  imports: [],
+  imports: [RouterLink],
   selector: 'app-lista-pessoas-item',
   styleUrl: './lista-pessoas-item.scss',
   templateUrl: './lista-pessoas-item.html',

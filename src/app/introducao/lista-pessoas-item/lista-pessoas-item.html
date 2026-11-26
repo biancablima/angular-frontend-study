@@ -1,16 +1,16 @@
-<div
-  [class.m]="pessoa().genero === 'M'"
-  [class.f]="pessoa().genero === 'F'"
-  [class.o]="pessoa().genero === 'O'"
-  [class.u]="!pessoa().genero"
->
+<li [class.m]="pessoa().genero === 'M'" [class.f]="pessoa().genero === 'F'" [class.o]="pessoa().genero === 'O'"
+  [class.u]="!pessoa().genero">
 
-@if(pessoa().idade < 16){👶}
-@else if(pessoa().idade < 60){😎}
-@else {🧐}
-<strong>Nome: </strong> {{pessoa().nome}}<br />
-<strong>Idade: </strong> {{pessoa().idade}}<br />
-<strong>Animal Favorito: </strong> {{pessoa().animalFavorito}}<br />
-<button (click)="deletarPessoa()">Deletar</button><br/><br/>
+  <div class="avatar">
+    <img [src]="'https://api.dicebear.com/11.x/clay/svg?seed=' + pessoa().id + pessoa().nome" alt="" />
+  </div>
 
-
+  <div>
+    @if(pessoa().idade < 16){👶} @else if(pessoa().idade < 60){😎} @else {🧐} <strong>Nome: </strong>
+      {{pessoa().nome}}<br />
+      <strong>Idade: </strong> {{pessoa().idade}}<br />
+      <strong>Animal Favorito: </strong> {{pessoa().animalFavorito}}<br />
+      <button [routerLink]="'/editar-pessoa/' + pessoa().id">Editar</button>
+      <button (click)="deletarPessoa()">Deletar</button><br /><br />
+  </div>
+</li>

@@ -6,7 +6,7 @@
 </div>
 <ul>
     @for(pessoa of lista(); track $index){
-        <li><app-lista-pessoas-item [pessoa]="pessoa"/></li>
+        <app-lista-pessoas-item [pessoa]="pessoa"/>
     }
     @empty {
         <li>Carregando...</li>
