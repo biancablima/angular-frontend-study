@@ -1,20 +1,20 @@
 <h1>Editar uma pessoa</h1>
-<form>
+<form [formGroup]="form" (ngSubmit)="submeter()">
     <div>
         <label for="nome">Nome:</label><br />
-        <input type="text" id="nome" nome="nome"/>
+        <input type="text" id="nome" nome="nome" formControlName="nome"/>
     </div>
     <div>
         <label for="idade">Idade:</label><br />
-        <input type="number" id="idade" nome="idade"/>
+        <input type="number" id="idade" nome="idade" formControlName="idade"/>
     </div>
     <div>
         <label for="animalFavorito">Animal Favorito:</label><br />
-        <input type="text" id="animalFavorito" nome="animalFavorito"/>
+        <input type="text" id="animalFavorito" nome="animalFavorito" formControlName="animalFavorito"/>
     </div>
     <div>
         <label for="genero">Género:</label><br />
-        <select id="genero" nome="genero">
+        <select id="genero" nome="genero" formControlName="genero">
             <option [value]="undefined">Prefiro não dizer</option>
             <option value="M">Masculino</option>
             <option value="F">Feminino</option>
@@ -22,11 +22,11 @@
         </select>
     </div>
     <div>
-        <input type="checkbox" id="casado" nome="casado"/>
+        <input type="checkbox" id="casado" nome="casado" formControlName="casado"/>
         <label for="casado">Casado</label><br />
     </div>
     <div>
-        <button type="submit">Adicionar Pessoa</button>
+        <button type="submit" [disabled]="form.invalid">Editar Pessoa</button>
         <button type="reset">Limpar formulário</button>
     </div>
 </form>

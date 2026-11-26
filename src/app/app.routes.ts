@@ -15,6 +15,7 @@ export const routes: Routes = [
     { path: 'tarefa-01', component: PrimeiraLista },
     { path: 'tarefa-02', component: ListaAlunos },
 
-    {path:'', redirectTo: 'home', pathMatch: 'full'},
-    { path: '**', component: NotFound }
+    { path:'', redirectTo: 'home', pathMatch: 'full'},
+    { path: '**', component: NotFound },
+    { path: '404', component: NotFound }
 ];

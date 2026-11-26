@@ -38,10 +38,18 @@ export class Pessoas {
         return this.lista.asReadonly();
     }
 
+    obterPorId(id: number): Pessoa | undefined {
+        return this.lista().find((p) => p.id === id);
+    }
+
     criar(pessoa: Pessoa): void {
         const maiorId = this.lista().reduce((maior, p) => p.id > maior ? p.id : maior, 0);
         pessoa.id = maiorId + 1;
         this.lista.update((atuais) => [...atuais, pessoa]);
+    }
+
+    atualizar(pessoa: Pessoa): void {
+        this.lista.update((atuais) => atuais.map((p) => p.id === pessoa.id ? pessoa : p));
     }
 
     deletar(id: number): void {

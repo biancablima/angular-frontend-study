@@ -1,6 +1,17 @@
 <h1>
     Lista de Pessoas
 </h1>
+@if(mensagemSucesso){
+    <div class="mensagem-sucesso" role="status">
+        <span>{{ mensagemSucesso }}</span>
+
+        <button type="button"
+            (click)="mensagemSucesso = ''"
+            aria-label="Fechar mensagem">
+            ✕
+        </button>
+    </div>
+}
 <div>
     <button type="button" routerLink="/criar-pessoa">+ Adicionar</button>
 </div>
