@@ -1,28 +1,39 @@
-table {
-    border-collapse: collapse;
-    margin-bottom: 16px;
+.btn-adicionar,
+.btn-editar,
+.btn-eliminar {
+    display: inline-block;
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
 }
 
-th, td {
-    border: 1px solid #d3c5c5;
-    padding: 8px 16px;
-    text-align: left;
-}
-
-th {
+.btn-adicionar {
     background-color: #e4d1d1;
-}
-
-.nota-baixa {
-    color: #b22222;
-    font-weight: bold;
-}
-
-.resumo {
+    color: #514646;
     margin-bottom: 16px;
 }
 
-.media-alta {
-    color: #228b22;
-    font-weight: bold;
+.btn-editar {
+    background-color: #e4d1d1;
+    color: #514646;
+}
+
+.btn-eliminar {
+    background-color: #b22222;
+    color: white;
+}
+
+.acoes {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-adicionar:hover,
+.btn-editar:hover,
+.btn-eliminar:hover {
+    opacity: 0.8;
 }

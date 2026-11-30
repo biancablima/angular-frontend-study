@@ -1,0 +1,62 @@
+<h1>Editar um aluno</h1>
+
+<form [formGroup]="form" (ngSubmit)="submeter()">
+
+    <div>
+        <label for="nome">Nome:</label><br />
+
+        <input
+            type="text"
+            id="nome"
+            formControlName="nome"
+        />
+
+        @if (form.controls.nome.invalid && form.controls.nome.touched) {
+
+            @if (form.controls.nome.errors?.['required']) {
+                <div class="erro">Campo obrigatório</div>
+            }
+
+            @if (form.controls.nome.errors?.['minlength']) {
+                <div class="erro">
+                    O nome deve ter pelo menos 2 caracteres
+                </div>
+            }
+        }
+    </div>
+
+    <div>
+        <label for="notaFinal">Nota final:</label><br />
+
+        <input
+            type="number"
+            id="notaFinal"
+            formControlName="notaFinal"
+        />
+
+        @if (form.controls.notaFinal.invalid && form.controls.notaFinal.touched) {
+
+            @if (form.controls.notaFinal.errors?.['required']) {
+                <div class="erro">Campo obrigatório</div>
+            }
+
+            @if (form.controls.notaFinal.errors?.['min']) {
+                <div class="erro">
+                    A nota não pode ser inferior a 0
+                </div>
+            }
+
+            @if (form.controls.notaFinal.errors?.['max']) {
+                <div class="erro">
+                    A nota não pode ser superior a 20
+                </div>
+            }
+        }
+    </div>
+
+    <div>
+        <button type="submit">Guardar alterações</button>
+        <a routerLink="/tarefa-02">Cancelar</a>
+    </div>
+
+</form>

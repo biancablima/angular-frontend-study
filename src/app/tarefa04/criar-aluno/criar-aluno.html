@@ -1,0 +1,72 @@
+<h1>Adicionar um aluno</h1>
+
+<form #form="ngForm" (ngSubmit)="submeter(form)">
+
+    <div>
+        <label for="nome">Nome:</label><br />
+
+        <input
+            type="text"
+            id="nome"
+            name="nome"
+            #nome="ngModel"
+            [(ngModel)]="novoAluno.nome"
+            required
+            minlength="2"
+        />
+
+        @if (nome.invalid && nome.touched) {
+
+            @if (nome.errors?.['required']) {
+                <div class="erro">Campo obrigatório</div>
+            }
+
+            @if (nome.errors?.['minlength']) {
+                <div class="erro">
+                    O nome deve ter pelo menos 2 caracteres
+                </div>
+            }
+        }
+    </div>
+
+    <div>
+        <label for="notaFinal">Nota final:</label><br />
+
+        <input
+            type="number"
+            id="notaFinal"
+            name="notaFinal"
+            #notaFinal="ngModel"
+            [(ngModel)]="novoAluno.notaFinal"
+            required
+            min="0"
+            max="20"
+        />
+
+        @if (notaFinal.invalid && notaFinal.touched) {
+
+            @if (notaFinal.errors?.['required']) {
+                <div class="erro">Campo obrigatório</div>
+            }
+
+            @if (notaFinal.errors?.['min']) {
+                <div class="erro">
+                    A nota não pode ser inferior a 0
+                </div>
+            }
+
+            @if (notaFinal.errors?.['max']) {
+                <div class="erro">
+                    A nota não pode ser superior a 20
+                </div>
+            }
+        }
+    </div>
+
+    <div>
+        <button type="submit">Adicionar Aluno</button>
+        <button type="reset">Limpar formulário</button>
+        <a routerLink="/tarefa-02">Cancelar</a>
+    </div>
+
+</form>

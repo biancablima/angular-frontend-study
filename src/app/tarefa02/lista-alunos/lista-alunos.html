@@ -1,8 +1,11 @@
 <h1>Lista de Alunos</h1>
 
 <div class="resumo">
+
   <p>Quantidade de alunos: {{ quantidadeAlunos }}</p>
+
   <p>Nota mais alta: {{ notaMaisAlta }}</p>
+
   <p>Nota mais baixa: {{ notaMaisBaixa }}</p>
 
   <p>
@@ -11,7 +14,12 @@
       {{ mediaNotas.toFixed(2) }}
     </span>
   </p>
+
 </div>
+
+<a class="btn-adicionar" routerLink="/criar-aluno">
+  Adicionar Aluno
+</a>
 
 <table>
   <thead>
@@ -19,19 +27,43 @@
       <th>ID</th>
       <th>Nome</th>
       <th>Nota final</th>
+      <th>Ações</th>
     </tr>
   </thead>
 
   <tbody>
-    @for (aluno of lista; track aluno.id) {
-      <tr>
-        <td>{{ aluno.id }}</td>
-        <td>{{ aluno.nome }}</td>
-        <td [class.nota-baixa]="aluno.notaFinal < 10">{{ aluno.notaFinal }}</td>
-      </tr>
+
+    @for (aluno of lista(); track aluno.id) {
+
+    <tr>
+      <td>{{ aluno.id }}</td>
+
+      <td>{{ aluno.nome }}</td>
+
+      <td [class.nota-baixa]="aluno.notaFinal < 10">
+        {{ aluno.notaFinal }}
+      </td>
+
+      <td class="acoes">
+
+        <a class="btn-editar" [routerLink]="['/editar-aluno', aluno.id]">
+          Editar
+        </a>
+
+        <button class="btn-eliminar" type="button" (click)="deletarAluno(aluno)">
+          X
+        </button>
+
+      </td>
+    </tr>
+
+    } @empty {
+
+    <tr>
+      <td colspan="4">Não existem alunos registados.</td>
+    </tr>
+
     }
-    @empty {
-        <li>Carregando...</li>
-    }
+
   </tbody>
 </table>
